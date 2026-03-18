@@ -3,194 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>古月AI · 铝单板门头生成器（施工级）</title>
+<title>铝单板门头生成器 · 古月AI</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Microsoft YaHei",sans-serif;
+}
 
 body{
-    font-family:"Microsoft YaHei";
-    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364,#1c1c1c);
-    background-size:400% 400%;
-    animation:bgMove 12s ease infinite;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:30px;
-    color:#fff;
+  min-height:100vh;
+  background:linear-gradient(135deg,#1f1c2c,#928dab,#0f2027);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:30px;
 }
 
-@keyframes bgMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
+/* 标题 */
+.title{
+  font-size:34px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#ff9966,#ff5e62,#00f2fe);
+  -webkit-background-clip:text;
+  color:transparent;
+  margin-bottom:10px;
 }
 
-/* 主容器 */
-.card{
-    width:100%;
-    max-width:1600px;
-    border-radius:28px;
-    background:rgba(255,255,255,0.06);
-    backdrop-filter:blur(25px);
-    box-shadow:0 30px 100px rgba(0,0,0,0.7);
-    overflow:hidden;
-    border:1px solid rgba(255,255,255,0.08);
+.subtitle{
+  opacity:.85;
+  margin-bottom:25px;
 }
 
-/* 头部 */
-.header{
-    padding:30px;
-    background:linear-gradient(90deg,#00c6ff,#0072ff,#00c6ff);
-    background-size:200% 200%;
-    animation:flow 6s infinite linear;
-}
-
-@keyframes flow{
-    0%{background-position:0%}
-    100%{background-position:100%}
-}
-
-.header h1{font-size:34px;font-weight:800;}
-.header p{opacity:.9;margin-top:8px}
-
-/* 布局 */
-.main{display:flex;}
-
-/* 输入 */
-.left{
-    width:380px;
-    padding:30px;
-    border-right:1px solid rgba(255,255,255,0.08);
+/* 输入区 */
+.input-box{
+  width:90%;
+  max-width:900px;
+  display:flex;
+  gap:10px;
 }
 
 input{
-    width:100%;
-    padding:14px;
-    margin-bottom:14px;
-    border:none;
-    border-radius:12px;
-    background:rgba(255,255,255,0.08);
-    color:#fff;
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:rgba(255,255,255,0.08);
+  color:#fff;
+  font-size:16px;
 }
 
-input:focus{
-    outline:none;
-    box-shadow:0 0 0 2px #00c6ff;
-}
-
-/* 按钮 */
 button{
-    width:100%;
-    padding:16px;
-    border:none;
-    border-radius:14px;
-    background:linear-gradient(90deg,#00c6ff,#0072ff);
-    color:#fff;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
+  padding:14px 22px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#36d1dc,#5b86e5);
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.3s;
 }
 
 button:hover{
-    transform:translateY(-4px);
-    box-shadow:0 10px 40px rgba(0,150,255,0.6);
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
 }
 
-/* 输出 */
-.right{
-    flex:1;
-    padding:30px;
-    max-height:800px;
-    overflow:auto;
+/* 输出区 */
+.result{
+  width:90%;
+  max-width:1100px;
+  margin-top:25px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
 }
 
 /* 卡片 */
-.item{
-    background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
-    padding:20px;
-    border-radius:18px;
-    margin-bottom:14px;
-    position:relative;
-    transition:.3s;
+.card{
+  padding:16px;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);
+  position:relative;
+  line-height:1.6;
+  transition:.3s;
 }
 
-.item:hover{
-    transform:translateY(-6px);
-    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+.card:hover{
+  transform:translateY(-4px);
 }
 
+/* 复制按钮 */
 .copy{
-    position:absolute;
-    right:15px;
-    bottom:15px;
-    background:#00c6ff;
-    border:none;
-    color:#fff;
-    padding:6px 14px;
-    border-radius:8px;
-    cursor:pointer;
+  position:absolute;
+  top:10px;
+  right:10px;
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:6px;
+  background:linear-gradient(135deg,#ff7e5f,#feb47b);
+  cursor:pointer;
+}
+
+::-webkit-scrollbar{
+  width:6px;
+}
+::-webkit-scrollbar-thumb{
+  background:#888;
+  border-radius:10px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-    <div class="header">
-        <h1>🔷 古月AI · 铝单板门头生成器</h1>
-        <p>施工级逻辑 · 真实拼缝 · 20组完全不同 · 商业可落地</p>
-    </div>
+<div class="title">铝单板门头生成器</div>
+<div class="subtitle">古月AI智能体 · 真实可施工 · 商业级门头方案</div>
 
-    <div class="main">
-        <div class="left">
-            <input id="input" placeholder="输入：行业 + 门头名称（例：咖啡馆 星屿咖啡）">
-            <button onclick="generate()">生成20组方案</button>
-        </div>
-
-        <div class="right" id="output"></div>
-    </div>
+<div class="input-box">
+  <input id="input" placeholder="请输入：行业 + 门头名称 + 需求（例：餐饮 湘菜馆 辣湘里 年轻化 高端感）">
+  <button onclick="generate()">生成方案</button>
 </div>
 
+<div class="result" id="result"></div>
+
 <script>
+
 function generate(){
-    let val=document.getElementById("input").value.trim();
-    if(!val){val="咖啡馆 星屿咖啡";}
-    
-    let [industry,name]=val.split(" ");
-    if(!name){name="星屿";}
+  const input = document.getElementById("input").value;
+  if(!input){
+    alert("请输入完整需求");
+    return;
+  }
 
-    const colors=[
-        "暖米色+深咖啡","哑光白+香槟金","深灰+拉丝金","浅灰+深蓝",
-        "象牙白+玫瑰金","墨绿色+金属拉丝","深蓝+银灰","暖灰+黑色",
-        "咖啡色+香槟金","浅木纹+深灰","深木纹+黑色","红色+深灰",
-        "橙色+深灰","品牌定制色+黑色","藏蓝+拉丝金","灰白+金属线条",
-        "深绿+金属包边","暖白+玫瑰金","米色+深棕","浅灰+不锈钢"
-    ];
+  const result = document.getElementById("result");
+  result.innerHTML = "";
 
-    let html="";
+  const colors = [
+    "哑光黑+暖米色拼接","深灰+香槟金搭配","墨绿色+金色点缀",
+    "深蓝色+白色分缝","咖啡色+浅木纹组合","红色+深灰对比",
+    "橙色+白色明亮搭配","藏蓝色+银灰组合","象牙白+拉丝金点缀","品牌定制色组合"
+  ];
 
-    for(let i=0;i<20;i++){
-        let p=`白天自然光，${industry}门头正立面完整展示，正面平视视角，无透视畸变无遮挡，画面真实干净。门头采用铝单板结构，${colors[i]}配色方案，表面氟碳喷涂与微砂质感处理，板块合理分缝拼接，符合施工逻辑。不锈钢包边结构（拉丝或镜面）。搭配亚克力字、不锈钢字与正面发光字组合。品牌名称“${name}”为视觉核心，占比最大，主营品类“${industry}”次级信息，简洁标语辅助说明，整体排版均衡清晰，字体采用现代黑体或轻奢细衬线。日间自然光下发光字柔和开启，层次清晰。8K高清商业写实效果图，细节丰富，色彩自然，可直接施工参考。`;
+  const crafts = [
+    "氟碳喷涂+微砂质感","粉末喷涂+哑光质感","金属拉丝面处理",
+    "木纹转印工艺","高端微砂面","哑光喷涂工艺",
+    "细腻颗粒感表面","高级金属质感","工业风粗质感","轻奢细腻表面"
+  ];
 
-        html+=`
-        <div class="item">
-            ${p}
-            <button class="copy" onclick="copyText(this)">复制</button>
-        </div>`;
-    }
+  const fonts = [
+    "现代黑体发光字","圆角字体发光字","轻奢细衬线字",
+    "工业风粗体字","不锈钢包边发光字","亚克力通体发光字",
+    "背发光灯箱字","极简无衬线字","立体金属字","悬浮背光字"
+  ];
 
-    document.getElementById("output").innerHTML=html;
+  const slogans = [
+    "城市品质生活","好吃不贵","年轻人的选择","品质之选",
+    "越吃越香","潮流新地标","生活的味道","专注每一口",
+    "简单却不平凡","烟火气十足"
+  ];
+
+  for(let i=0;i<20;i++){
+
+    let text = `
+${input}，铝单板门头设计，采用${colors[i%10]}配色，
+白天自然光环境，门头正立面完整展示，正面平视视角，无透视畸变，无任何遮挡，
+真实商业街环境，比例协调，
+铝单板采用合理分缝拼接结构，结合${crafts[i%10]}，
+搭配不锈钢包边（拉丝或镜面处理），结构真实可施工，
+门头包含品牌名称+主营品类+标语「${slogans[i%10]}」，
+字体采用${fonts[i%10]}，
+品牌名称视觉占比60%-70%，主营品类20%-30%，标语约10%，层级清晰，
+发光字开启，光效柔和不过曝，
+整体简洁大气，远看识别强，近看细节丰富，
+8K高清，商业写实效果图，细节真实，色彩自然，可直接施工参考，店铺正立面完全展示
+    `;
+
+    let div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = text + `<div class="copy" onclick="copyText(this)">复制</div>`;
+
+    result.appendChild(div);
+  }
 }
 
 function copyText(btn){
-    const text=btn.parentNode.innerText.replace("复制","");
-    navigator.clipboard.writeText(text);
-    btn.innerText="已复制";
-    setTimeout(()=>btn.innerText="复制",1000);
+  const text = btn.parentNode.innerText.replace("复制","");
+  navigator.clipboard.writeText(text);
+
+  btn.innerText="已复制";
+  setTimeout(()=>{
+    btn.innerText="复制";
+  },2000);
 }
+
 </script>
 
 </body>
